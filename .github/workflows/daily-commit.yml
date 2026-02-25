@@ -1,0 +1,26 @@
+name: Daily Commit - 23f2004678@ds.study.iitm.ac.in
+
+on:
+  schedule:
+    - cron: '0 9 * * *'  # Runs daily at 9:00 AM UTC
+  workflow_dispatch:      # Allows manual trigger
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Configure Git
+        run: |
+          git config user.email "23f2004678@ds.study.iitm.ac.in"
+          git config user.name "DevSync Bot"
+
+      - name: Create daily commit
+        run: |
+          echo "Daily update: $(date)" >> activity_log.txt
+          git add activity_log.txt
+          git commit -m "Daily automated commit - $(date)"
+          git push
